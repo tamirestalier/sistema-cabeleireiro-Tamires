@@ -1,0 +1,146 @@
+.btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #d4af37;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.btn-voltar:hover {
+    color: #c49d2e;
+    transform: translateX(-4px);
+}
+
+.estoque-container {
+    width: 95%;
+    max-width: 1000px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.estoque-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 20px;
+}
+
+.header-title h2 {
+    color: #1a1a1a;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    border-bottom: none;
+}
+
+.btn-novo-produto {
+    background-color: #d4af37;
+    color: #1a1a1a;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+.btn-novo-produto:hover {
+    background-color: #c49d2e;
+}
+
+.estoque-filters {
+    display: flex;
+    gap: 15px;
+}
+
+.estoque-filters input, .estoque-filters select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    font-size: 1rem;
+}
+
+.estoque-filters input:focus, .estoque-filters select:focus {
+    border-color: #d4af37;
+}
+
+.estoque-filters input { flex: 2; }
+.estoque-filters select { flex: 1; }
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.estoque-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.estoque-table th, .estoque-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.estoque-table th {
+    background-color: #f4f6f9;
+    color: #333;
+    font-weight: bold;
+}
+
+.estoque-table tbody tr:hover {
+    background-color: #fafafa;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+    text-align: center;
+}
+
+.status-ok { background-color: #d4edda; color: #155724; }
+.status-baixo { background-color: #fff3cd; color: #856404; }
+.status-esgotado { background-color: #f8d7da; color: #721c24; }
+
+.btn-baixa {
+    background-color: #1a1a1a;
+    color: #d4af37;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-baixa:hover {
+    background-color: #333;
+}
+
+@media screen and (max-width: 768px) {
+    .estoque-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .estoque-filters {
+        flex-direction: column;
+    }
+}

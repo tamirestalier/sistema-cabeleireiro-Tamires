@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal da Equipe - Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a class="logo" href="/">Sebastian Cabelo e Estética</a>
+
+            <div class="mobile-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+
+            <ul class="nav-list">
+                <!-- Links minimalistas para a tela de login da equipe -->
+                <li><a href="/login-funcionario/index.html">Portal da Equipe</a></li>
+            </ul>
+        </nav>          
+    </header>
+
+    <div class="body1">
+        <div class="wrapper" style="border-top: 4px solid #d4af37;">
+            <form id="form-login-equipe" action="#">
+                <h1>Portal da Equipe</h1>
+                <p style="text-align: center; margin-bottom: 20px; color: #ccc; font-size: 0.9rem;">Área restrita a profissionais cadastrados</p>
+                <div class="input-box">
+                    <input type="text" placeholder="Usuário ou E-mail" required>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" placeholder="Senha" required>
+                </div>
+
+                <div class="remember-forgot">
+                    <label ><input type="checkbox">Lembrar senha</label>
+                    <a href="#">Esqueceu a senha?</a>
+                </div>
+                
+                <button type="submit" class="btn" style="background-color: #d4af37; color: #1a1a1a; font-weight: bold;">Entrar no Sistema</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/mobile-navbar.js"></script>
+    <script>
+        document.getElementById('form-login-equipe').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Sempre direciona o funcionário para a home-funcionario
+            window.location.href = '/home-funcionario/index.html';
+        });
+    </script>
+</body>
+</html>

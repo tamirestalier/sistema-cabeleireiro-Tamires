@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a class="logo"href="/">Sebastian Cabelo e Estética</a>
+
+            <div class="mobile-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+
+            <ul class="nav-list">
+                <li><a href="/home/index.html">Home</a></li>
+                <li><a href="/servicos/index.html">Serviços</a></li>
+                <li><a href="/agenda/index.html">Agenda</a></li>
+                <li><a href="/login/index.html">Login</a></li>
+            </ul>
+        </nav>          
+    </header>
+
+    <div class="body1">
+        <div class="wrapper">
+            <form id="form-login" action="#">
+                <h1>Login Administrativo</h1>
+                <div class="input-box">
+                    <input type="text" id="usuario" placeholder="Usuário (Admin)" required>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" placeholder="Senha" required>
+                </div>
+
+                <div class="remember-forgot">
+                    <label ><input type="checkbox">Lembrar senha</label>
+                    <a href="#">Esqueceu a senha?</a>
+                </div>
+                
+                <button type="submit" class="btn">Logar</button>
+
+                <div class="register-link" style="margin-top: 1.5rem;">
+                    <p><a href="/login-funcionario/index.html" style="color: #666; font-size: 0.85rem;">É um profissional da equipe? Acesse o Portal do Funcionário</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/mobile-navbar.js"></script>
+    <script>
+        document.getElementById('form-login').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Para o protótipo, Admin vai direto para a Home Principal
+            window.location.href = '/home/index.html';
+        });
+    </script>
+</body>
+</html>

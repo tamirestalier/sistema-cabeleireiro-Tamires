@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sebatian Cabelo e Estética</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a class="logo">Sebatian Cabelo e Estética</a>
+
+            <div class="mobile-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+
+            <ul class="nav-list">
+                <li><a href="/home/index.html">Home</a></li>
+                <li><a href="/servicos/index.html">Serviços</a></li>
+                <li><a href="/agenda/index.html">Agenda</a></li>
+                <li><a href="/estoque/index.html">Estoque</a></li>
+                <li><a href="/login/index.html">Sair</a></li>
+                <li><a href="/cadastro-funcionario/index.html">Cadastro de Funcionário</a></li>
+                <li><a href="/historico-cliente/index.html">Histórico de Cliente</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="dashboard-container">
+            <h1 class="page-title">Painel de Controle</h1>
+            
+            <section class="stat-cards">
+                <div class="card">
+                    <h3>Agendamentos Hoje</h3>
+                    <p class="stat-number">12</p>
+                </div>
+                <div class="card">
+                    <h3>Faturamento (Hoje)</h3>
+                    <p class="stat-number">R$ 450,00</p>
+                </div>
+                <div class="card">
+                    <h3>Clientes Atendidos</h3>
+                    <p class="stat-number">8</p>
+                </div>
+            </section>
+
+            <div class="dashboard-grid">
+                <section class="quick-actions">
+                    <h2>Ações Rápidas</h2>
+                    <div class="actions-wrapper">
+                        <a href="#" class="btn-action abrir-modal-agendamento"><span>+</span> Novo Agendamento</a>
+                        <a href="#" class="btn-action"><span>$</span> Nova Venda</a>
+                        <a href="/cadastro-funcionario/index.html" class="btn-action"><span>+</span> Cadastrar Funcionário</a>
+                        <a href="/estoque/index.html" class="btn-action"><span>⊞</span> Controle de Estoque</a>
+                        <a href="/home-funcionario/index.html" class="btn-action"><span>⇄</span> Visão do Funcionário</a>
+                    </div>
+                </section>
+
+                <section class="appointments">
+                    <h2>Próximos Clientes</h2>
+                    <div class="table-responsive">
+                        <table class="appointments-table">
+                            <thead>
+                                <tr>
+                                    <th>Horário</th>
+                                    <th>Cliente</th>
+                                    <th>Serviço</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>14:00</td>
+                                    <td>Ana Souza</td>
+                                    <td>Corte e Escova</td>
+                                    <td><span class="status confirm">Confirmado</span></td>
+                                </tr>
+                                <tr>
+                                    <td>15:30</td>
+                                    <td>Mariana Silva</td>
+                                    <td>Coloração</td>
+                                    <td><span class="status pending">Aguardando</span></td>
+                                </tr>
+                                <tr>
+                                    <td>17:00</td>
+                                    <td>Julia Almeida</td>
+                                    <td>Manicure</td>
+                                    <td><span class="status confirm">Confirmado</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <!-- MODAL DE NOVO AGENDAMENTO -->
+    <div id="modalAgendamento" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Novo Agendamento</h3>
+                <span class="close-modal fechar-modal-agendamento">&times;</span>
+            </div>
+            
+            <form id="formAgendamento">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="nomeCliente">Nome do Cliente *</label>
+                        <input type="text" id="nomeCliente" placeholder="Ex: Ana Souza" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dataAgendamento">Data *</label>
+                        <input type="date" id="dataAgendamento" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="horarioAgendamento">Horário *</label>
+                        <input type="time" id="horarioAgendamento" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profissionalSelecionado">Profissional *</label>
+                        <select id="profissionalSelecionado" required>
+                            <option value="">Selecione...</option>
+                            <option value="João">João (Cabelo)</option>
+                            <option value="Maria">Maria (Manicure)</option>
+                            <option value="Carlos">Carlos (Barbeiro)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="servicoSelecionado">Serviço *</label>
+                        <select id="servicoSelecionado" required>
+                            <option value="">Selecione...</option>
+                            <option value="Corte">Corte e Escova</option>
+                            <option value="Coloracao">Coloração</option>
+                            <option value="Manicure">Manicure / Pedicure</option>
+                            <option value="Barba">Barba</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="obsAgendamento">Observações (Opcional)</label>
+                        <textarea id="obsAgendamento" rows="2" placeholder="Algo que o profissional precisa saber?"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar fechar-modal-agendamento">Cancelar</button>
+                    <button type="submit" class="btn-salvar-modal">Salvar Agendamento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/mobile-navbar.js"></script>
+    <script src="/js/agendamento-modal.js"></script>
+</body>
+</html>

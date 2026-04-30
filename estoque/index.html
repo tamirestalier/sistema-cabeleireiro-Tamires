@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque - Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/estoque.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="logo" href="/">Sebastian Cabelo e Estética</a>
+            <div class="mobile-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+            <ul class="nav-list">
+                <li><a href="/home/index.html">Home</a></li>
+                <li><a href="/servicos/index.html">Serviços</a></li>
+                <li><a href="/agenda/index.html">Agenda</a></li>
+                <li><a href="/estoque/index.html" class="active" style="color:#d4af37; font-weight:bold;">Estoque</a></li>
+                <li><a href="/cadastro-funcionario/index.html">Cadastro de Funcionário</a></li>
+                <li><a href="/historico-cliente/index.html">Histórico de Cliente</a></li>
+                <li><a href="/login/index.html">Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="body1">
+        <div class="estoque-container">
+            <div class="estoque-header">
+                <div class="header-title">
+                    <a href="/home/index.html" class="btn-voltar" title="Voltar para Home">&#8592; Voltar</a>
+                    <h2>Controle de Estoque</h2>
+                    <p style="color: #ff4c4c; font-size: 0.9rem; font-weight: 600;">Área confidencial exclusiva do Administrador</p>
+                </div>
+                <button class="btn-novo-produto abrir-modal-estoque"><span>+</span> Novo Produto</button>
+            </div>
+
+            <div class="estoque-filters">
+                <input type="text" id="pesquisaEstoque" placeholder="Pesquisar produto...">
+                <select id="filtroCategoria">
+                    <option value="todos">Todas Categorias</option>
+                    <option value="quimica">Química (Tinturas, Pó)</option>
+                    <option value="lavatorio">Lavatório (Shampoos, Cremes)</option>
+                    <option value="descartaveis">Descartáveis</option>
+                    <option value="revenda">Produtos de Revenda</option>
+                </select>
+            </div>
+
+            <div class="table-responsive">
+                <table class="estoque-table">
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Quant.</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="estoqueLista">
+                        <!-- Itens gerados pelo JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE NOVO PRODUTO -->
+    <div id="modalEstoque" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Cadastrar Novo Produto</h3>
+                <span class="close-modal fechar-modal-estoque">&times;</span>
+            </div>
+            
+            <form id="formEstoque">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="nomeProduto">Nome do Produto / Marca *</label>
+                        <input type="text" id="nomeProduto" placeholder="Ex: Tinta Wella 6.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoriaProduto">Categoria *</label>
+                        <select id="categoriaProduto" required>
+                            <option value="">Selecione...</option>
+                            <option value="Química">Química</option>
+                            <option value="Lavatório">Lavatório</option>
+                            <option value="Descartáveis">Descartáveis</option>
+                            <option value="Revenda">Revenda</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantidadeProduto">Quantidade Inicial *</label>
+                        <input type="number" id="quantidadeProduto" min="0" value="1" required>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar fechar-modal-estoque">Cancelar</button>
+                    <button type="submit" class="btn-salvar-modal">Salvar Produto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/mobile-navbar.js"></script>
+    <script src="/js/estoque.js"></script>
+</body>
+</html>
